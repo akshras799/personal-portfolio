@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html Lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshra | cyber security Portfolio </title>
+<Style>
+    body {font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #0f172a; color: #f8fafc; line-height: 1.6;}
+          header {background-color: #1e293b; padding: 2rem; text-align: center; border-bottom: 2px solid #38bdf8;}
+          nav a {color: #38bdf8; margin: 0 15px; text-decoration: none; font-weight: bold;}
+          section{max-width: 800px; margin: 2rem auto; padding: 1.5rem; background-color: #1e293b; border-radius: 8px;} 
+          h1, h2 {color: #38bdf8;}
+          .skills {display: flex; flex-wrap: wrap; gap: 10px;}
+          .skills span {display: inline-block; background: #0f172a; border: 1px solid #38bdf8; padding: 6px 12px; margin: 5px; border-radius: 5px; }
+          .projects-grid{display: flex; flex-direction: column; gap: 15px;}
+          .project-card {background: #0f172a; border: 1px solid #38bdf8; padding: 15px; border-radius: 8px;}
+          .project-card h3 {margin-top: 0; color: #38bdf8; }
+          form {display: flex; flex-direction: column; gap: 12px; }
+          input, textarea{padding: 10px; border-radius: 5px; border: 1px solid #475569; background: #0f172a; color: white; }
+          button {padding: 12px; background-color: #38bdf8; Color: #0f172a; font-weight: none; border-radius: 5px; cursor: pointer;  }
+          button:hover {background-color: #0284c7; color: white; }
+          </style>
+          </head>
+        <body>
+        
+            <header>
+                 <h1>Akshra</h1> 
+                 <p> BCA Cyber Security  Student | Kristu Jayanti University</p>
+                 <nav>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+             
+                 </nav>
+                 </header>
+                 <section id="about">
+                    <h2>About Me</h2>
+                    <p>Hello! My name is Akshra. I am a BCA cyber security student passionate  about network security, ethical hacking, and full- stack Web development.</p>
+                 </section>
+                 
+                 <section id="skills">
+                <h2>Technical Skills</h2>
+                <div class="skills">
+                    <span>HTML5 &  CSS3</span>
+                    <span>JavaScript</span>
+                    <span>Node.js & Express</span>
+                    <span> MongoDB</span>
+                    <span> Cyber security Fundamentals </span>
+                    <span>Git & GitHub</span>
+
+                </div>
+                </section>
+                <Section id="projects">
+                    <h2>Projects</h2>
+                    <div class="projects-grid">
+                    <div class="project-card">
+                    <h3> Personal Portfolio Website</h3>
+                     <p>A responsive full-stack portflio built with HTML5, CSS3, JavaScript, Node.js, Express, and MongoDB.</p>
+                    </div>
+                    <div class="project-card">
+                        <h3>Password Strength & Security</h3>
+                        <p>A cybersecurity mini-project that checks password entropy, common vulnerabilities, and encryption basics.</p>
+                        </div>
+                        </div>
+                        </Section>
+                <section id="contact">
+                <h2>Contact Me</h2>
+                <form id="contactForm">
+                    <input type="text" id="name" placeholder="Your Name" required>
+                    <input type="email" id="email" placeholder="Your Email" required>
+                    <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+                    <button type="submit">Send Message</button>
+                    </form>
+                    <p id="status"></p>
+                    
+<script>
+    document .getElementById('contactForm') .onsubmit = async (e) => {
+        e.preventDefault();
+        const res = await fetch('/api/contact',{
+            method: 'POST',
+            headers:{'content-Type': 'application/json' },
+            body: JSON.stringify({
+                name: document .getElementById('name') .value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value
+            })
+        });
+        const data = await res.json();
+        document.getElementById('status'). textContent = data.message || data.error;
+        
+    };
+    </script>
